@@ -36,8 +36,8 @@ You need Node 22.18 or later, a 1Claw account (the free tier is enough), a Gemin
 3. **Create a vault, the two secrets, and a scoped agent.** You can use the dashboard at https://1claw.co instead of the CLI.
    ```bash
    npx @1claw/cli vault create morning-ping
-   npx @1claw/cli secret set digest/gemini-api-key     # paste the Gemini key when prompted
-   npx @1claw/cli secret set digest/webhook-url        # paste the webhook URL when prompted
+   npx @1claw/cli secret set digest/gemini-api-key --vault <vault-id> --stdin   # paste the key, Enter, Ctrl-D
+   npx @1claw/cli secret set digest/webhook-url --vault <vault-id> --stdin      # paste the URL, Enter, Ctrl-D
    npx @1claw/cli agent create morning-ping --token-ttl 300 --vault-ids <vault-id>
    npx @1claw/cli policy create --vault <vault-id> --agent <agent-id> --path 'digest/**' --permissions read
    ```
