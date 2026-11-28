@@ -1,4 +1,5 @@
 name: daily digest
+# Runs morning-ping once a day; secrets come from 1Claw at runtime.
 
 on:
   schedule:
