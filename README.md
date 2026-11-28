@@ -4,6 +4,8 @@ A daily Discord digest: your public GitHub activity from the last 24 hours plus 
 
 **Both the LLM API key and the webhook URL live in a [1Claw](https://1claw.co) vault.** The only credential stored in GitHub is a scoped 1Claw agent key. The bot fetches each secret just in time, right before it uses it. No secret is ever written to a `.env` file, a log or the repo.
 
+![A morning-ping digest posted in Discord](docs/screenshot.png)
+
 ## How 1Claw is used
 
 | Feature | File | 1Claw endpoint / tool |
