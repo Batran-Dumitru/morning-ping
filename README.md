@@ -8,6 +8,11 @@ A daily Discord digest: your public GitHub activity from the last 24 hours plus 
 
 ![A morning-ping digest posted in Discord](docs/screenshot.png)
 
+## Why I built this
+
+I wanted a daily Discord digest that runs on a cron without an LLM key or a webhook URL sitting in the repo or in CI secrets. Both live in a 1Claw vault, and the bot reads each one right before it uses it.
+The lesson came from the model call: some Gemini models hang instead of returning an error, and a hung step in a scheduled job fails silently. The call now has a 60 second timeout.
+
 ## How 1Claw is used
 
 | Feature | File | 1Claw endpoint / tool |
