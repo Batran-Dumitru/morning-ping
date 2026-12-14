@@ -10,8 +10,12 @@ A daily Discord digest: your public GitHub activity from the last 24 hours plus 
 
 ## Why I built this
 
-I wanted a daily Discord digest that runs on a cron without an LLM key or a webhook URL sitting in the repo or in CI secrets. Both live in a 1Claw vault, and the bot reads each one right before it uses it.
-The lesson came from the model call: some Gemini models hang instead of returning an error, and a hung step in a scheduled job fails silently. The call now has a 60 second timeout.
+_Build log #01._
+
+- **Goal:** A morning digest of my GitHub activity and the HN top 10, posted to Discord by a cron job, with no Gemini key or webhook URL in the repo or CI.
+- **Snag:** Some Gemini models hang instead of returning an error, so the job just sat there.
+- **Fix:** The job reads both secrets from a 1Claw vault right before it uses them, and the model call has a timeout.
+- **What I learned:** A scheduled job needs a timeout on every LLM call, not only on the network.
 
 ## How 1Claw is used
 
